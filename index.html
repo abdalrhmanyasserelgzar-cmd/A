@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نبض قلبي 💗</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #160b1d, #35132e, #160b1d);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+.container {
+  text-align: center;
+  z-index: 2;
+}
+
+.heart {
+  font-size: 120px;
+  display: inline-block;
+  animation: beat 1s infinite;
+  filter: drop-shadow(0 0 25px #ff4f91);
+}
+
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.2); }
+  40% { transform: scale(1); }
+  60% { transform: scale(1.15); }
+}
+
+.letters {
+  direction: ltr;
+  font-size: 55px;
+  font-weight: bold;
+  color: #ffb6d5;
+  text-shadow: 0 0 15px #ff4f91;
+  animation: beat 1s infinite;
+  margin-top: 10px;
+}
+
+.letters span {
+  margin-left: -14px;
+  color: #fff0f7;
+}
+
+h1 {
+  color: #ffb6d5;
+  margin-top: 25px;
+  font-size: 30px;
+  text-shadow: 0 0 15px #ff4f91;
+}
+
+p {
+  margin-top: 15px;
+  font-size: 18px;
+  color: #ffd6e7;
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: -30px;
+  color: #ff80b5;
+  animation: float 7s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  20% { opacity: 0.8; }
+  100% {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+button {
+  margin-top: 30px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 30px;
+  background: #ff5c9b;
+  color: white;
+  font-size: 17px;
+  cursor: pointer;
+  box-shadow: 0 0 20px #ff4f91;
+}
+
+button:hover {
+  background: #ff83b3;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="heart">❤️</div>
+
+  <div class="letters">A<span>A</span></div>
+
+  <h1>قلبي بيدق ليك 💗</h1>
+
+  <p>كل نبضة فيها حكاية جميلة ✨</p>
+
+  <button onclick="showMessage()">
+    دوس هنا 💌
+  </button>
+
+  <p id="message"></p>
+
+</div>
+
+<script>
+function createHeart() {
+  const heart = document.createElement("div");
+
+  heart.className = "floating-heart";
+  heart.innerHTML = "💗";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize =
+    (15 + Math.random() * 25) + "px";
+
+  heart.style.animationDuration =
+    (4 + Math.random() * 5) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 9000);
+}
+
+setInterval(createHeart, 400);
+
+function showMessage() {
+  document.getElementById("message").innerHTML =
+    "أنت أجمل حاجة في الدنيا 💕";
+}
+</script>
+
+</body>
+</html>
